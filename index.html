@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Hari Jadi Aulia 🎂</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Josefin+Sans:wght@300;400;600&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-pale: #fdf3d0;
+    --dark: #0c0b14;
+    --dark2: #16132a;
+    --rose: #c97b9a;
+    --cream: rgba(255,240,200,0.08);
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--dark);
+    font-family: 'Josefin Sans', sans-serif;
+  }
+
+  /* ===== CANVAS BG ===== */
+  #bgCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+  /* ===== WELCOME SCREEN ===== */
+  #welcome {
+    position: fixed; inset: 0; z-index: 300;
+    background: radial-gradient(ellipse at 50% 60%, #1a1030 0%, #0c0b14 70%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 1.6s ease, transform 1.6s ease;
+  }
+  #welcome.hidden { opacity: 0; transform: scale(1.04); pointer-events: none; }
+
+  .gift-wrap {
+    position: relative;
+    cursor: pointer;
+    margin-bottom: 32px;
+  }
+  .gift-emoji {
+    font-size: 90px;
+    display: block;
+    animation: giftFloat 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 28px rgba(201,168,76,0.8));
+    user-select: none;
+  }
+  @keyframes giftFloat {
+    0%,100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-20px) rotate(4deg); }
+  }
+  .ring {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1.5px solid rgba(201,168,76,0.3);
+    animation: ringPulse 2.8s ease-in-out infinite;
+  }
+  .ring:nth-child(1) { width: 130px; height: 130px; animation-delay: 0s; }
+  .ring:nth-child(2) { width: 175px; height: 175px; animation-delay: 0.4s; }
+  .ring:nth-child(3) { width: 220px; height: 220px; animation-delay: 0.8s; }
+  @keyframes ringPulse {
+    0%,100% { opacity: 0; transform: translate(-50%,-50%) scale(0.8); }
+    50% { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  }
+
+  .welcome-label {
+    color: rgba(201,168,76,0.7);
+    font-size: 0.72rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .welcome-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-style: italic;
+    color: var(--gold-light);
+    text-shadow: 0 0 40px rgba(201,168,76,0.5);
+    margin-bottom: 36px;
+    letter-spacing: 2px;
+  }
+  .open-btn {
+    padding: 14px 52px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 1px;
+    transition: all 0.45s;
+    position: relative; overflow: hidden;
+  }
+  .open-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s ease;
+    z-index: -1;
+  }
+  .open-btn:hover { color: var(--dark); }
+  .open-btn:hover::before { transform: scaleX(1); }
+
+  /* ===== MAIN CARD ===== */
+  #main {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    align-items: center; justify-content: center;
+    overflow-y: auto;
+  }
+  #main.show { display: flex; }
+
+  .card {
+    position: relative;
+    background: linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 100%);
+    border: 1px solid rgba(201,168,76,0.22);
+    border-radius: 4px;
+    padding: 58px 54px 50px;
+    max-width: 520px;
+    width: 90%;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.7),
+      0 1px 0 rgba(255,255,255,0.06) inset,
+      0 -1px 0 rgba(255,255,255,0.03) inset;
+    animation: cardReveal 1.2s cubic-bezier(0.22,1,0.36,1) both;
+    margin: 40px auto;
+  }
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(50px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* corner ornaments */
+  .card::before, .card::after {
+    content: '✦';
+    position: absolute;
+    color: rgba(201,168,76,0.35);
+    font-size: 18px;
+  }
+  .card::before { top: 18px; left: 22px; }
+  .card::after { bottom: 18px; right: 22px; }
+
+  .crown { font-size: 46px; animation: crownRock 3s ease-in-out infinite; display: block; }
+  @keyframes crownRock {
+    0%,100% { transform: rotate(-6deg) scale(1); }
+    50% { transform: rotate(6deg) scale(1.1); }
+  }
+
+  .pill {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 0.6rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 20px;
+    margin: 12px 0 20px;
+  }
+
+  .main-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--gold-light);
+    text-shadow: 0 0 50px rgba(201,168,76,0.5);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+    color: rgba(201,168,76,0.55);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  .ornament-line {
+    display: flex; align-items: center; gap: 14px;
+    justify-content: center; margin-bottom: 28px;
+  }
+  .ornament-line::before, .ornament-line::after {
+    content: '';
+    flex: 1; max-width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+  }
+  .ornament-line span { color: var(--gold); font-size: 16px; }
+
+  .message-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.18rem;
+    font-style: italic;
+    color: rgba(255,245,220,0.88);
+    line-height: 1.9;
+    min-height: 120px;
+  }
+
+  .age-ring {
+    width: 86px; height: 86px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    margin: 30px auto 0;
+    position: relative;
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+  .age-ring::before {
+    content: '';
+    position: absolute; inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+    animation: glowPulse 3s ease-in-out infinite 0.5s;
+  }
+  @keyframes glowPulse {
+    0%,100% { box-shadow: 0 0 20px rgba(201,168,76,0.2); }
+    50% { box-shadow: 0 0 40px rgba(201,168,76,0.5); }
+  }
+  .age-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .age-lbl {
+    font-size: 0.55rem;
+    letter-spacing: 3px;
+    color: rgba(201,168,76,0.6);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .bottom-row {
+    display: flex; justify-content: center; gap: 10px;
+    margin-top: 26px; font-size: 1.3rem;
+  }
+
+  /* ===== MUSIC BUTTON ===== */
+  #musicBtn {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 400;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: none;
+    align-items: center; justify-content: center;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  #musicBtn.show { display: flex; }
+  #musicBtn:hover { background: rgba(201,168,76,0.25); transform: scale(1.08); }
+  #musicBtn.playing { animation: musicPulse 1.5s ease-in-out infinite; }
+  @keyframes musicPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(201,168,76,0); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- WELCOME -->
+<div id="welcome">
+  <div class="gift-wrap" onclick="openCard()">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <span class="gift-emoji">🎁</span>
+  </div>
+  <p class="welcome-label">Untuk Yang Istimewa</p>
+  <p class="welcome-name">Aulia</p>
+  <button class="open-btn" onclick="openCard()">Buka Hadiah</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="card">
+    <span class="crown">👑</span>
+    <div class="pill">✦ Edisi Spesial · 1 Tahun ✦</div>
+    <h1 class="main-name">Aulia</h1>
+    <p class="subtitle">Selamat Hari Jadi</p>
+    <div class="ornament-line"><span>✦</span></div>
+    <p class="message-text" id="msgEl"></p>
+    <div class="age-ring">
+      <span class="age-num">1</span>
+      <span class="age-lbl">Tahun</span>
+    </div>
+    <div class="bottom-row">🌸 🎂 🥂 🌟 🎀</div>
+  </div>
+</div>
+
+<!-- Music Toggle -->
+<button id="musicBtn" onclick="toggleMusic()" title="Putar / Pause Lagu">🎵</button>
+
+<script>
+/* ===================== CANVAS PARTICLES ===================== */
+const bgCanvas = document.getElementById('bgCanvas');
+const bctx = bgCanvas.getContext('2d');
+let W, H, pts = [];
+
+function resize() {
+  W = bgCanvas.width = window.innerWidth;
+  H = bgCanvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const GLYPHS = ['✦','★','◆','·','✧'];
+const PCOLS = ['rgba(201,168,76,', 'rgba(240,208,128,', 'rgba(201,120,154,'];
+
+class Pt {
+  constructor(burst) {
+    this.burst = !!burst;
+    this.init(burst);
+  }
+  init(burst) {
+    this.x = burst ? W/2 + (Math.random()-0.5)*200 : Math.random()*W;
+    this.y = burst ? H/2 + (Math.random()-0.5)*100 : Math.random()*H;
+    this.sz = Math.random()*(burst?16:10)+2;
+    this.vx = (Math.random()-0.5)*(burst?5:0.6);
+    this.vy = burst ? -(Math.random()*6+2) : -(Math.random()*0.8+0.1);
+    this.alpha = Math.random()*0.7+0.2;
+    this.fade = burst ? 0.008+Math.random()*0.01 : 0.003+Math.random()*0.004;
+    this.col = PCOLS[Math.floor(Math.random()*PCOLS.length)];
+    this.glyph = GLYPHS[Math.floor(Math.random()*GLYPHS.length)];
+    this.rot = Math.random()*360;
+    this.rs = (Math.random()-0.5)*4;
+    this.grav = burst ? 0.1 : 0;
+  }
+  tick() {
+    this.x += this.vx; this.y += this.vy; this.vy += this.grav;
+    this.alpha -= this.fade; this.rot += this.rs;
+  }
+  draw() {
+    if (this.alpha <= 0) return;
+    bctx.save();
+    bctx.globalAlpha = Math.max(0, this.alpha);
+    bctx.fillStyle = this.col + Math.max(0,this.alpha)+')';
+    bctx.translate(this.x, this.y);
+    bctx.rotate(this.rot*Math.PI/180);
+    bctx.font = `${this.sz}px serif`;
+    bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+    bctx.fillText(this.glyph, 0, 0);
+    bctx.restore();
+  }
+  dead() { return this.alpha <= 0 || this.y < -60 || this.y > H+60; }
+}
+
+function spawnPts(n, burst) {
+  for (let i=0;i<n;i++) pts.push(new Pt(burst));
+}
+
+function bgLoop() {
+  bctx.clearRect(0,0,W,H);
+  pts = pts.filter(p => {
+    p.tick(); p.draw();
+    return !p.dead();
+  });
+  // keep background ambient count
+  while (pts.filter(p=>!p.burst).length < 60) pts.push(new Pt(false));
+  requestAnimationFrame(bgLoop);
+}
+spawnPts(60, false);
+bgLoop();
+
+/* ===================== OPEN CARD ===================== */
+function openCard() {
+  const w = document.getElementById('welcome');
+  w.classList.add('hidden');
+  setTimeout(() => {
+    w.style.display = 'none';
+    document.getElementById('main').classList.add('show');
+    document.getElementById('musicBtn').classList.add('show');
+    spawnPts(180, true);
+    setTimeout(()=>spawnPts(120,true),700);
+    setTimeout(()=>spawnPts(80,true),1300);
+    typeMsg();
+    setTimeout(()=>{ startSong(); }, 800);
+  }, 1500);
+}
+
+/* ===================== TYPEWRITER ===================== */
+const MSG = "Satu tahun yang penuh keajaiban. Setiap senyummu, setiap langkah kecilmu, setiap tawamu — semuanya adalah anugerah terindah. Selamat hari jadi yang pertama, Aulia. Semoga hidupmu selalu bercahaya, dipenuhi cinta yang tak terhingga. 🌸";
+let mi = 0;
+function typeMsg() {
+  const el = document.getElementById('msgEl');
+  if (mi < MSG.length) { el.innerHTML += MSG[mi]; mi++; setTimeout(typeMsg, 36); }
+}
+
+/* ===================== AUDIO: SELAMAT HARI JADI ===================== */
+/* Melody: "Selamat Hari Jadi" (Malaysia) — standard Happy Birthday tune */
+let audioCtx = null;
+let songPlaying = false;
+let songTimeout = null;
+
+// Notes: frequency map
+const NOTES = {
+  C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+  C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00,
+  Bb4:466.16, Eb4:311.13, Ab4:415.30
+};
+
+// "Selamat Hari Jadi" melody (Happy Birthday tune in key of F)
+const MELODY = [
+  // "Se-la-mat ha-ri ja-di"
+  {n:'C4',d:0.3},{n:'C4',d:0.1},
+  {n:'D4',d:0.4},
+  {n:'C4',d:0.4},
+  {n:'F4',d:0.4},
+  {n:'E4',d:0.8},
+  // "Se-la-mat ha-ri ja-di"
+  {n:'C4',d:0.3},{n:'C4',d:0.1},
+  {n:'D4',d:0.4},
+  {n:'C4',d:0.4},
+  {n:'G4',d:0.4},
+  {n:'F4',d:0.8},
+  // "Se-la-mat ha-ri ja-di Au-li-a"
+  {n:'C4',d:0.3},{n:'C4',d:0.1},
+  {n:'C5',d:0.4},
+  {n:'A4',d:0.4},
+  {n:'F4',d:0.4},
+  {n:'E4',d:0.4},
+  {n:'D4',d:0.8},
+  // "Se-la-mat ha-ri ja-di ke-pa-da mu"
+  {n:'Bb4',d:0.3},{n:'Bb4',d:0.1},
+  {n:'A4',d:0.4},
+  {n:'F4',d:0.4},
+  {n:'G4',d:0.4},
+  {n:'F4',d:0.9},
+];
+
+function playNote(ctx, freq, startTime, duration, vol) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const osc2 = ctx.createOscillator();
+  const gain2 = ctx.createGain();
+
+  // Piano-ish: two oscillators
+  osc.type = 'triangle';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, startTime);
+  gain.gain.linearRampToValueAtTime(vol * 0.6, startTime + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.1);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(startTime);
+  osc.stop(startTime + duration * 1.2);
+
+  osc2.type = 'sine';
+  osc2.frequency.value = freq * 2;
+  gain2.gain.setValueAtTime(0, startTime);
+  gain2.gain.linearRampToValueAtTime(vol * 0.2, startTime + 0.01);
+  gain2.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 0.8);
+  osc2.connect(gain2);
+  gain2.connect(ctx.destination);
+  osc2.start(startTime);
+  osc2.stop(startTime + duration * 1.0);
+}
+
+function playSong(ctx) {
+  const tempo = 0.52; // seconds per beat scale
+  let t = ctx.currentTime + 0.1;
+  MELODY.forEach(step => {
+    const freq = NOTES[step.n] || 440;
+    const dur = step.d * tempo * 1.8;
+    playNote(ctx, freq, t, dur, 0.4);
+    t += step.d * tempo * 1.8 + 0.02;
+  });
+  return (t - ctx.currentTime) * 1000;
+}
+
+function startSong() {
+  if (audioCtx) { audioCtx.close(); }
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  songPlaying = true;
+  updateMusicBtn();
+  const totalMs = playSong(audioCtx);
+  clearTimeout(songTimeout);
+  songTimeout = setTimeout(() => {
+    if (songPlaying) loopSong();
+  }, totalMs + 200);
+}
+
+function loopSong() {
+  if (!songPlaying) return;
+  if (audioCtx) audioCtx.close();
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const totalMs = playSong(audioCtx);
+  songTimeout = setTimeout(() => {
+    if (songPlaying) loopSong();
+  }, totalMs + 300);
+}
+
+function stopSong() {
+  songPlaying = false;
+  clearTimeout(songTimeout);
+  if (audioCtx) { audioCtx.close(); audioCtx = null; }
+  updateMusicBtn();
+}
+
+function toggleMusic() {
+  if (songPlaying) { stopSong(); }
+  else { startSong(); }
+}
+
+function updateMusicBtn() {
+  const btn = document.getElementById('musicBtn');
+  btn.textContent = songPlaying ? '⏸' : '🎵';
+  btn.classList.toggle('playing', songPlaying);
+}
+</script>
+</body>
+</html>
